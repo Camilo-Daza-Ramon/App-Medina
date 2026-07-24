@@ -1,0 +1,13 @@
+# Extra exclusions for EAS upload (in addition to .gitignore)
+**/.git
+**/node_modules
+**/.expo
+**/android/app/build
+**/android/build
+**/android/.gradle
+**/android/app/.cxx
+**/android/local.properties
+**/AppData
+**/Temp
+**/*.tbres
+**/*.tmp

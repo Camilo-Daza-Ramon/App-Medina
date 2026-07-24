@@ -1,0 +1,99 @@
+{
+  "expo": {
+    "name": "App Medina",
+    "slug": "app-medina",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/logo-medina.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": false,
+    "splash": {
+      "image": "./assets/logo-medina.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#07324F"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "co.amigored.medina",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Medina necesita tu ubicación para registrar latitud y longitud del hogar.",
+        "NSPhotoLibraryUsageDescription": "Medina necesita acceso a tus fotos para adjuntar capturas de mapas y evidencias."
+      },
+      "runtimeVersion": {
+        "policy": "appVersion"
+      }
+    },
+    "android": {
+      "package": "co.amigored.medina",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/logo-medina.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.VIBRATE",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.VIBRATE",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "runtimeVersion": "1.0.0"
+    },
+    "web": {
+      "favicon": "./assets/logo-medina.png"
+    },
+    "plugins": [
+      "expo-dev-client",
+      "expo-status-bar",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Medina necesita tu ubicación para registrar latitud y longitud del hogar."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Medina necesita acceso a tus fotos para adjuntar capturas de mapas y evidencias.",
+          "cameraPermission": "Medina necesita la cámara para tomar fotos del diagnóstico y firmas."
+        }
+      ],
+      "expo-sharing",
+      "expo-asset",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/logo-medina.png",
+          "color": "#07324F",
+          "defaultChannel": "medina-pending-uploads",
+          "sounds": []
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "a4cec99d-274c-43f1-84b2-1e60e9c903ce"
+      }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/a4cec99d-274c-43f1-84b2-1e60e9c903ce"
+    }
+  }
+}

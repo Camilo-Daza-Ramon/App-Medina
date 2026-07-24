@@ -1,0 +1,12 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true
+  },
+  "include": ["**/*.ts", "**/*.tsx"],
+  "exclude": [
+    "node_modules",
+    "src/services/acta_hogar_pdf2.ts",
+    "src/services/acta_hogar_pdf.html"
+  ]
+}
