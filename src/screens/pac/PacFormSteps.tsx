@@ -14,6 +14,7 @@ import {
   PhotoField,
   SiNoField,
 } from '../../components/form/FormControls';
+import { TerminosSpeech } from '../../components/form/TerminosSpeech';
 import type { FirmanteBlock, PhotoEvidence, SiNo } from '../../types/hogares';
 import { PAC_FOTO_FIELDS, type PacFormData } from '../../types/pac';
 
@@ -317,10 +318,13 @@ export function PacLevantamientoStep({ form, patch }: PacStepProps) {
 
 export function PacSocializacionStep() {
   return (
-    <InfoBanner title="Socialización">
-      Se le informa que cada usuario será beneficiario del servicio de internet que, para este
-      caso, se acepta la instalación de los equipos respectivos
-    </InfoBanner>
+    <>
+      <InfoBanner title="Socialización">
+        Se le informa que cada usuario será beneficiario del servicio de internet que, para este
+        caso, se acepta la instalación de los equipos respectivos.
+      </InfoBanner>
+      <TerminosSpeech />
+    </>
   );
 }
 

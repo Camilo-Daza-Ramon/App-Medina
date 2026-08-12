@@ -52,7 +52,21 @@ export async function uploadActaRecord(record: ActaRecord): Promise<void> {
   if (record.tipo === 'pac') {
     await uploadPacActaPayload({ datos, pdfUri, fileName });
   } else {
-    await uploadHogarActaPayload({ datos, pdfUri, fileName });
+    const reciboPublicoUri = record.attachments?.reciboPublicoUri;
+    if (reciboPublicoUri) {
+      const reciboInfo = await FileSystem.getInfoAsync(reciboPublicoUri);
+      if (!reciboInfo.exists) {
+        throw new Error(
+          'La foto del recibo público ya no está en el dispositivo. Genera el acta de nuevo.',
+        );
+      }
+    }
+    await uploadHogarActaPayload({
+      datos,
+      pdfUri,
+      fileName,
+      reciboPublicoUri,
+    });
   }
 
   await markActaSynced(record.id);

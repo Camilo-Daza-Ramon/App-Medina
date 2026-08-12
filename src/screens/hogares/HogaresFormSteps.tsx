@@ -14,6 +14,7 @@ import {
   PhotoField,
   SiNoField,
 } from '../../components/form/FormControls';
+import { TerminosSpeech } from '../../components/form/TerminosSpeech';
 import {
   FOTO_INTERIOR_FIELDS,
   emptyPhoto,
@@ -121,6 +122,20 @@ export function GeneralidadesStep({
           keyboardType="phone-pad"
           placeholder="Ej: 3001234567"
         />
+        <FormField
+          label="Teléfono 2 (opcional)"
+          value={form.telefono2}
+          onChangeText={(t) => patch('telefono2', t)}
+          keyboardType="phone-pad"
+          placeholder="Segundo número de contacto"
+        />
+        <FormField
+          label="Correo electrónico"
+          value={form.correoElectronico}
+          onChangeText={(t) => patch('correoElectronico', t)}
+          keyboardType="email-address"
+          placeholder="correo@ejemplo.com"
+        />
       </FormSection>
 
       <FormSection title="2. Servicios públicos">
@@ -152,6 +167,121 @@ export function GeneralidadesStep({
           onChangeText={(t) => patch('observacionesServicios', t)}
           multiline
           placeholder="Observaciones sobre servicios públicos"
+        />
+      </FormSection>
+    </>
+  );
+}
+
+export function SocioeconomicaStep({
+  form,
+  patch,
+  onPickRecibo,
+  onClearRecibo,
+}: StepProps & {
+  onPickRecibo: () => void;
+  onClearRecibo: () => void;
+}) {
+  return (
+    <>
+      <InfoBanner title="Solo base de datos">
+        Esta información se envía al servidor con el acta, pero no aparece en el PDF.
+      </InfoBanner>
+
+      <FormSection title="Información socioeconómica">
+        <SiNoField
+          label="¿Vivienda propia? (NO = arrendada)"
+          value={form.viviendaPropia}
+          onChange={(v) => patch('viviendaPropia', v)}
+        />
+
+        <ChoiceGroup
+          label="¿Con quién vive?"
+          options={['HIJOS', 'CONYUGUE', 'PADRES', 'OTRO']}
+          value=""
+          onChange={() => undefined}
+          multi
+          values={form.viveCon}
+          onChangeMulti={(values) => patch('viveCon', values)}
+        />
+        {form.viveCon.includes('OTRO') ? (
+          <FormField
+            label="¿Con quién? (otro)"
+            value={form.viveConOtro}
+            onChangeText={(t) => patch('viveConOtro', t)}
+            placeholder="Especifica"
+          />
+        ) : null}
+
+        <ChoiceGroup
+          label="Estado civil"
+          options={['Soltero', 'Casado', 'Unión libre', 'Viudo', 'Separado', 'Divorciado']}
+          value={form.estadoCivil}
+          onChange={(v) => patch('estadoCivil', v)}
+        />
+
+        <FormField
+          label="Conformación del grupo familiar"
+          value={form.conformacionGrupoFamiliar}
+          onChangeText={(t) => patch('conformacionGrupoFamiliar', t)}
+          multiline
+          placeholder="Describe la conformación del grupo familiar"
+        />
+
+        <SiNoField
+          label="¿Hay niños en el hogar?"
+          value={form.hayNinos}
+          onChange={(v) => patch('hayNinos', v)}
+        />
+
+        <ChoiceGroup
+          label="Grado de escolaridad"
+          options={[
+            'Ninguno',
+            'Primaria',
+            'Bachiller',
+            'Técnico',
+            'Tecnólogo',
+            'Universitario',
+            'Otro',
+          ]}
+          value={form.gradoEscolaridad}
+          onChange={(v) => patch('gradoEscolaridad', v)}
+        />
+
+        <FormField
+          label="Actividad comercial"
+          value={form.actividadComercial}
+          onChangeText={(t) => patch('actividadComercial', t)}
+          placeholder="Ej: Comercio, agricultura, oficios varios..."
+        />
+
+        <FormField
+          label="Referencia personal · Nombre"
+          value={form.referenciaPersonalNombre}
+          onChangeText={(t) => patch('referenciaPersonalNombre', t)}
+          placeholder="Nombre de la referencia"
+        />
+        <FormField
+          label="Referencia personal · Teléfono"
+          value={form.referenciaPersonalTelefono}
+          onChangeText={(t) => patch('referenciaPersonalTelefono', t)}
+          keyboardType="phone-pad"
+          placeholder="Número de la referencia"
+        />
+
+        <SiNoField
+          label="¿Trabaja?"
+          value={form.trabaja}
+          onChange={(v) => patch('trabaja', v)}
+        />
+
+        <PhotoField
+          label="Recibo público"
+          uri={form.reciboPublicoUri}
+          onPick={onPickRecibo}
+          onClear={onClearRecibo}
+          placeholderText="Adjuntar foto del recibo público"
         />
       </FormSection>
     </>
@@ -507,10 +637,13 @@ export function RiesgosStep({ form, patch }: StepProps) {
 
 export function SocializacionStep() {
   return (
-    <InfoBanner title="Socialización">
-      Se le informa que cada usuario será beneficiario del servicio de internet que, para este
-      caso, se acepta la instalación de los equipos respectivos
-    </InfoBanner>
+    <>
+      <InfoBanner title="Socialización">
+        Se le informa que cada usuario será beneficiario del servicio de internet que, para este
+        caso, se acepta la instalación de los equipos respectivos.
+      </InfoBanner>
+      <TerminosSpeech />
+    </>
   );
 }
 
@@ -639,21 +772,24 @@ export function InfoImportanteStep({ form, patch }: StepProps) {
 
 export function ObservacionesSitioStep({ form, patch, sinEnergia }: StepProps & { sinEnergia: boolean }) {
   return (
-    <FormSection title="VI. Observaciones en sitio">
-      {sinEnergia ? (
-        <InfoBanner title="Flujo corto">
-          Energía (SDL) = NO. Se omitió el diagnóstico detallado. Registra aquí las observaciones
-          en sitio.
-        </InfoBanner>
-      ) : null}
-      <FormField
-        label="Observaciones"
-        value={form.observacionesEnSitio}
-        onChangeText={(t) => patch('observacionesEnSitio', t)}
-        multiline
-        placeholder="Describe lo observado en sitio..."
-      />
-    </FormSection>
+    <>
+      {sinEnergia ? <TerminosSpeech /> : null}
+      <FormSection title="VI. Observaciones en sitio">
+        {sinEnergia ? (
+          <InfoBanner title="Flujo corto">
+            Energía (SDL) = NO. Se omitió el diagnóstico detallado. Registra aquí las observaciones
+            en sitio.
+          </InfoBanner>
+        ) : null}
+        <FormField
+          label="Observaciones"
+          value={form.observacionesEnSitio}
+          onChangeText={(t) => patch('observacionesEnSitio', t)}
+          multiline
+          placeholder="Describe lo observado en sitio..."
+        />
+      </FormSection>
+    </>
   );
 }
 

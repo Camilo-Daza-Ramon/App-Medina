@@ -26,6 +26,7 @@
     "android": {
       "package": "co.amigored.medina",
       "versionCode": 1,
+      "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
         "foregroundImage": "./assets/logo-medina.png",
         "backgroundColor": "#FFFFFF"

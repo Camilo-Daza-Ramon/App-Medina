@@ -6,13 +6,13 @@ import {
   KeyboardAvoidingView,
   Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
   View,
 } from 'react-native';
 import { LoginBackground } from '../components/LoginBackground';
-
 import { OfflineBanner } from '../components/OfflineBanner';
 import { useNetworkStatus } from '../hooks/useNetworkStatus';
 
@@ -74,89 +74,99 @@ export function LoginScreen({
   return (
     <KeyboardAvoidingView
       style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      keyboardVerticalOffset={Platform.OS === 'ios' ? 12 : 0}
     >
       <LoginBackground />
 
-      <Animated.View
-        style={[
-          styles.content,
-          {
-            opacity: contentOpacity,
-            transform: [{ translateY: contentTranslate }],
-          },
-        ]}
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={styles.scrollContent}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        showsVerticalScrollIndicator={false}
+        bounces={false}
       >
-        <View style={styles.brandBlock}>
-          <View style={styles.logoCircle}>
-            <Image
-              source={require('../../assets/logo-medina.png')}
-              style={styles.logo}
-              resizeMode="contain"
-            />
+        <Animated.View
+          style={[
+            styles.content,
+            {
+              opacity: contentOpacity,
+              transform: [{ translateY: contentTranslate }],
+            },
+          ]}
+        >
+          <View style={styles.brandBlock}>
+            <View style={styles.logoCircle}>
+              <Image
+                source={require('../../assets/logo-medina.png')}
+                style={styles.logo}
+                resizeMode="contain"
+              />
+            </View>
+            <Text style={styles.welcome}>Bienvenido</Text>
+            <Text style={styles.subtitle}>
+              {isOnline
+                ? 'Inicia sesión para diligenciar tus formularios de campo'
+                : 'Sin conexión: puedes entrar con el mismo correo y contraseña usados antes en este celular'}
+            </Text>
           </View>
-          <Text style={styles.welcome}>Bienvenido</Text>
-          <Text style={styles.subtitle}>
-            {isOnline
-              ? 'Inicia sesión para diligenciar tus formularios de campo'
-              : 'Sin conexión: puedes entrar con el mismo correo y contraseña usados antes en este celular'}
-          </Text>
-        </View>
 
-        <View style={styles.formCard}>
-          <OfflineBanner
-            visible={!isOnline}
-            message="Modo offline. Se validará tu acceso con la huella guardada en este dispositivo."
-          />
-          <Text style={styles.label}>Correo electrónico</Text>
-          <TextInput
-            style={styles.input}
-            value={email}
-            onChangeText={setEmail}
-            placeholder="usuario@ejemplo.com"
-            placeholderTextColor="#8FA3B5"
-            keyboardType="email-address"
-            autoCapitalize="none"
-            autoCorrect={false}
-            autoComplete="email"
-            textContentType="emailAddress"
-            editable={!loading}
-          />
+          <View style={styles.formCard}>
+            <OfflineBanner
+              visible={!isOnline}
+              message="Modo offline. Se validará tu acceso con la huella guardada en este dispositivo."
+            />
+            <Text style={styles.label}>Correo electrónico</Text>
+            <TextInput
+              style={styles.input}
+              value={email}
+              onChangeText={setEmail}
+              placeholder="usuario@ejemplo.com"
+              placeholderTextColor="#8FA3B5"
+              keyboardType="email-address"
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoComplete="email"
+              textContentType="emailAddress"
+              editable={!loading}
+            />
 
-          <Text style={styles.label}>Contraseña</Text>
-          <TextInput
-            style={styles.input}
-            value={password}
-            onChangeText={setPassword}
-            placeholder="Tu contraseña"
-            placeholderTextColor="#8FA3B5"
-            secureTextEntry
-            autoCapitalize="none"
-            autoComplete="password"
-            textContentType="password"
-            editable={!loading}
-            onSubmitEditing={handleLogin}
-          />
+            <Text style={styles.label}>Contraseña</Text>
+            <TextInput
+              style={styles.input}
+              value={password}
+              onChangeText={setPassword}
+              placeholder="Tu contraseña"
+              placeholderTextColor="#8FA3B5"
+              secureTextEntry
+              autoCapitalize="none"
+              autoComplete="password"
+              textContentType="password"
+              editable={!loading}
+              onSubmitEditing={handleLogin}
+            />
 
-          {displayError ? <Text style={styles.error}>{displayError}</Text> : null}
+            {displayError ? <Text style={styles.error}>{displayError}</Text> : null}
 
-          <Pressable
-            style={({ pressed }) => [
-              styles.button,
-              pressed && styles.buttonPressed,
-              loading && styles.buttonDisabled,
-            ]}
-            onPress={handleLogin}
-            disabled={loading}
-          >
-            {loading ? (
-              <ActivityIndicator color="#FFFFFF" />
-            ) : (
-              <Text style={styles.buttonText}>Acceder</Text>
-            )}
-          </Pressable>
-        </View>
-      </Animated.View>
+            <Pressable
+              style={({ pressed }) => [
+                styles.button,
+                pressed && styles.buttonPressed,
+                loading && styles.buttonDisabled,
+              ]}
+              onPress={handleLogin}
+              disabled={loading}
+            >
+              {loading ? (
+                <ActivityIndicator color="#FFFFFF" />
+              ) : (
+                <Text style={styles.buttonText}>Acceder</Text>
+              )}
+            </Pressable>
+          </View>
+        </Animated.View>
+      </ScrollView>
     </KeyboardAvoidingView>
   );
 }
@@ -165,8 +175,15 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#07324F',
+  },
+  scroll: {
+    flex: 1,
+  },
+  scrollContent: {
+    flexGrow: 1,
     justifyContent: 'center',
     paddingHorizontal: 24,
+    paddingVertical: 28,
   },
   content: {
     width: '100%',

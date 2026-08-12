@@ -539,6 +539,7 @@ export function PacFormScreen({ user, onBack, onSaved, onAuthExpired }: PacFormS
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
         showsVerticalScrollIndicator={false}
       >
         {currentStep.key === 'ficha' ? (
@@ -602,47 +603,49 @@ export function PacFormScreen({ user, onBack, onSaved, onAuthExpired }: PacFormS
             }
           />
         ) : null}
+
+        {isLast ? (
+          <View style={styles.finalActionsInline}>
+            <OfflineBanner
+              visible={!isOnline}
+              message="Sin conexión: puedes generar y guardar para cargue. Subir al servidor está bloqueado."
+            />
+            <Pressable
+              style={[styles.actionPrimary, busy && styles.buttonDisabled]}
+              onPress={handleGenerarActa}
+              disabled={busy}
+            >
+              <Text style={styles.actionPrimaryText}>
+                {busy ? 'Procesando...' : 'Generar acta'}
+              </Text>
+            </Pressable>
+            <Pressable
+              style={[
+                styles.actionSecondary,
+                (!form.actaGenerada || busy || !isOnline) && styles.buttonDisabled,
+              ]}
+              onPress={handleSubirActa}
+              disabled={!form.actaGenerada || busy || !isOnline}
+            >
+              <Text style={styles.actionSecondaryText}>
+                {isOnline ? 'Subir acta' : 'Subir acta (sin conexión)'}
+              </Text>
+            </Pressable>
+            <Pressable
+              style={[
+                styles.actionOffline,
+                (!form.actaGenerada || busy) && styles.buttonDisabled,
+              ]}
+              onPress={handleGuardarParaCargue}
+              disabled={!form.actaGenerada || busy}
+            >
+              <Text style={styles.actionOfflineText}>Guardar acta para cargue</Text>
+            </Pressable>
+          </View>
+        ) : null}
       </ScrollView>
 
-      {isLast ? (
-        <View style={styles.finalActions}>
-          <OfflineBanner
-            visible={!isOnline}
-            message="Sin conexión: puedes generar y guardar para cargue. Subir al servidor está bloqueado."
-          />
-          <Pressable
-            style={[styles.actionPrimary, busy && styles.buttonDisabled]}
-            onPress={handleGenerarActa}
-            disabled={busy}
-          >
-            <Text style={styles.actionPrimaryText}>
-              {busy ? 'Procesando...' : 'Generar acta'}
-            </Text>
-          </Pressable>
-          <Pressable
-            style={[
-              styles.actionSecondary,
-              (!form.actaGenerada || busy || !isOnline) && styles.buttonDisabled,
-            ]}
-            onPress={handleSubirActa}
-            disabled={!form.actaGenerada || busy || !isOnline}
-          >
-            <Text style={styles.actionSecondaryText}>
-              {isOnline ? 'Subir acta' : 'Subir acta (sin conexión)'}
-            </Text>
-          </Pressable>
-          <Pressable
-            style={[
-              styles.actionOffline,
-              (!form.actaGenerada || busy) && styles.buttonDisabled,
-            ]}
-            onPress={handleGuardarParaCargue}
-            disabled={!form.actaGenerada || busy}
-          >
-            <Text style={styles.actionOfflineText}>Guardar acta para cargue</Text>
-          </Pressable>
-        </View>
-      ) : (
+      {!isLast ? (
         <View style={styles.footer}>
           <Pressable style={styles.secondaryButton} onPress={goBackStep}>
             <Text style={styles.secondaryButtonText}>
@@ -653,7 +656,7 @@ export function PacFormScreen({ user, onBack, onSaved, onAuthExpired }: PacFormS
             <Text style={styles.primaryButtonText}>Siguiente</Text>
           </Pressable>
         </View>
-      )}
+      ) : null}
 
       <SignatureModal
         visible={Boolean(signingRole)}
@@ -732,7 +735,7 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: 24,
-    paddingBottom: 24,
+    paddingBottom: 28,
   },
   footer: {
     flexDirection: 'row',
@@ -767,13 +770,13 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontWeight: '700',
   },
-  finalActions: {
+  finalActionsInline: {
     gap: 8,
-    paddingHorizontal: 24,
-    paddingVertical: 12,
+    marginTop: 16,
+    paddingTop: 12,
+    paddingBottom: 8,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: '#D5DEE6',
-    backgroundColor: '#EEF3F6',
   },
   actionPrimary: {
     backgroundColor: '#2E9B72',

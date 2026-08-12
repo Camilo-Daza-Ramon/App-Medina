@@ -43,6 +43,12 @@ function sanitizeRecord(record: ActaRecord): ActaRecord {
           ? record.attachments.pdfUri
           : undefined,
       pdfFileName: record.attachments?.pdfFileName,
+      reciboPublicoUri:
+        record.attachments?.reciboPublicoUri &&
+        record.attachments.reciboPublicoUri.length < 800 &&
+        !record.attachments.reciboPublicoUri.startsWith('data:')
+          ? record.attachments.reciboPublicoUri
+          : undefined,
     },
   };
 }

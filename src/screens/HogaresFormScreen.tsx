@@ -52,6 +52,7 @@ import {
   ObservacionesSitioStep,
   RiesgosStep,
   SocializacionStep,
+  SocioeconomicaStep,
   UbicacionStep,
   ViviendaStep,
 } from './hogares/HogaresFormSteps';
@@ -200,7 +201,7 @@ export function HogaresFormScreen({ user, onBack, onSaved, onAuthExpired }: Hoga
     }
   };
 
-  const pickSimpleImage = (key: 'rutaFotoUri') => {
+  const pickSimpleImage = (key: 'rutaFotoUri' | 'reciboPublicoUri') => {
     askImageSource(async (fromCamera) => {
       const uri = await pickImageUri(fromCamera);
       if (uri) patch(key, uri);
@@ -276,6 +277,15 @@ export function HogaresFormScreen({ user, onBack, onSaved, onAuthExpired }: Hoga
       if (!form.energia) return 'Selecciona SI/NO en Energía (SDL).';
     }
 
+    if (key === 'socioeconomica') {
+      if (!form.viviendaPropia) return 'Indica si la vivienda es propia.';
+      if (!form.estadoCivil) return 'Selecciona el estado civil.';
+      if (!form.hayNinos) return 'Indica si hay niños en el hogar.';
+      if (!form.gradoEscolaridad) return 'Selecciona el grado de escolaridad.';
+      if (!form.trabaja) return 'Indica si trabaja.';
+      if (!form.reciboPublicoUri) return 'Adjunta la foto del recibo público.';
+    }
+
     if (key === 'firmas') {
       if (!form.tecnico.nombre.trim() || !form.tecnico.cedula.trim()) {
         return 'Completa nombre y cédula del técnico.';
@@ -349,6 +359,7 @@ export function HogaresFormScreen({ user, onBack, onSaved, onAuthExpired }: Hoga
       attachments: {
         pdfUri: form.pdfUri,
         pdfFileName,
+        reciboPublicoUri: form.reciboPublicoUri || undefined,
       },
     });
   };
@@ -467,6 +478,7 @@ export function HogaresFormScreen({ user, onBack, onSaved, onAuthExpired }: Hoga
       const result = await uploadHogarActa({
         form,
         pdfUri: form.pdfUri,
+        reciboPublicoUri: form.reciboPublicoUri || undefined,
       });
 
       await persistActaParaCargue('synced');
@@ -559,6 +571,7 @@ export function HogaresFormScreen({ user, onBack, onSaved, onAuthExpired }: Hoga
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
         showsVerticalScrollIndicator={false}
       >
         {currentStep.key === 'ficha' ? (
@@ -569,6 +582,14 @@ export function HogaresFormScreen({ user, onBack, onSaved, onAuthExpired }: Hoga
             form={form}
             patch={patch}
             onEnergiaChange={(v) => patch('energia', v)}
+          />
+        ) : null}
+        {currentStep.key === 'socioeconomica' ? (
+          <SocioeconomicaStep
+            form={form}
+            patch={patch}
+            onPickRecibo={() => pickSimpleImage('reciboPublicoUri')}
+            onClearRecibo={() => patch('reciboPublicoUri', '')}
           />
         ) : null}
         {currentStep.key === 'ubicacion' ? (
@@ -634,47 +655,49 @@ export function HogaresFormScreen({ user, onBack, onSaved, onAuthExpired }: Hoga
             }
           />
         ) : null}
+
+        {isLast ? (
+          <View style={styles.finalActionsInline}>
+            <OfflineBanner
+              visible={!isOnline}
+              message="Sin conexión: puedes generar y guardar para cargue. Subir al servidor está bloqueado."
+            />
+            <Pressable
+              style={[styles.actionPrimary, busy && styles.buttonDisabled]}
+              onPress={handleGenerarActa}
+              disabled={busy}
+            >
+              <Text style={styles.actionPrimaryText}>
+                {busy ? 'Procesando...' : 'Generar acta'}
+              </Text>
+            </Pressable>
+            <Pressable
+              style={[
+                styles.actionSecondary,
+                (!form.actaGenerada || busy || !isOnline) && styles.buttonDisabled,
+              ]}
+              onPress={handleSubirActa}
+              disabled={!form.actaGenerada || busy || !isOnline}
+            >
+              <Text style={styles.actionSecondaryText}>
+                {isOnline ? 'Subir acta' : 'Subir acta (sin conexión)'}
+              </Text>
+            </Pressable>
+            <Pressable
+              style={[
+                styles.actionOffline,
+                (!form.actaGenerada || busy) && styles.buttonDisabled,
+              ]}
+              onPress={handleGuardarParaCargue}
+              disabled={!form.actaGenerada || busy}
+            >
+              <Text style={styles.actionOfflineText}>Guardar acta para cargue</Text>
+            </Pressable>
+          </View>
+        ) : null}
       </ScrollView>
 
-      {isLast ? (
-        <View style={styles.finalActions}>
-          <OfflineBanner
-            visible={!isOnline}
-            message="Sin conexión: puedes generar y guardar para cargue. Subir al servidor está bloqueado."
-          />
-          <Pressable
-            style={[styles.actionPrimary, busy && styles.buttonDisabled]}
-            onPress={handleGenerarActa}
-            disabled={busy}
-          >
-            <Text style={styles.actionPrimaryText}>
-              {busy ? 'Procesando...' : 'Generar acta'}
-            </Text>
-          </Pressable>
-          <Pressable
-            style={[
-              styles.actionSecondary,
-              (!form.actaGenerada || busy || !isOnline) && styles.buttonDisabled,
-            ]}
-            onPress={handleSubirActa}
-            disabled={!form.actaGenerada || busy || !isOnline}
-          >
-            <Text style={styles.actionSecondaryText}>
-              {isOnline ? 'Subir acta' : 'Subir acta (sin conexión)'}
-            </Text>
-          </Pressable>
-          <Pressable
-            style={[
-              styles.actionOffline,
-              (!form.actaGenerada || busy) && styles.buttonDisabled,
-            ]}
-            onPress={handleGuardarParaCargue}
-            disabled={!form.actaGenerada || busy}
-          >
-            <Text style={styles.actionOfflineText}>Guardar acta para cargue</Text>
-          </Pressable>
-        </View>
-      ) : (
+      {!isLast ? (
         <View style={styles.footer}>
           <Pressable style={styles.secondaryButton} onPress={goBackStep}>
             <Text style={styles.secondaryButtonText}>
@@ -685,7 +708,7 @@ export function HogaresFormScreen({ user, onBack, onSaved, onAuthExpired }: Hoga
             <Text style={styles.primaryButtonText}>Siguiente</Text>
           </Pressable>
         </View>
-      )}
+      ) : null}
 
       <SignatureModal
         visible={Boolean(signingRole)}
@@ -776,7 +799,7 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: 24,
-    paddingBottom: 24,
+    paddingBottom: 28,
   },
   footer: {
     flexDirection: 'row',
@@ -811,13 +834,13 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontWeight: '700',
   },
-  finalActions: {
+  finalActionsInline: {
     gap: 8,
-    paddingHorizontal: 24,
-    paddingVertical: 12,
+    marginTop: 16,
+    paddingTop: 12,
+    paddingBottom: 8,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: '#D5DEE6',
-    backgroundColor: '#EEF3F6',
   },
   actionPrimary: {
     backgroundColor: '#2E9B72',

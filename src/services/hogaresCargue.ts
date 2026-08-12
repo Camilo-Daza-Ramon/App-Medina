@@ -47,6 +47,23 @@ export function buildHogaresCarguePayload(form: HogaresFormData) {
     beneficiarioDocumento: form.beneficiarioDocumento,
     predioDireccion: form.predioDireccion,
     telefono: form.telefono,
+    correoElectronico: form.correoElectronico,
+    telefono2: form.telefono2,
+
+    // Socioeconómica (solo BD)
+    viviendaPropia: form.viviendaPropia,
+    viveCon: [...form.viveCon],
+    viveConOtro: form.viveConOtro,
+    estadoCivil: form.estadoCivil,
+    conformacionGrupoFamiliar: form.conformacionGrupoFamiliar,
+    hayNinos: form.hayNinos,
+    gradoEscolaridad: form.gradoEscolaridad,
+    actividadComercial: form.actividadComercial,
+    referenciaPersonalNombre: form.referenciaPersonalNombre,
+    referenciaPersonalTelefono: form.referenciaPersonalTelefono,
+    trabaja: form.trabaja,
+    tieneReciboPublico: Boolean(form.reciboPublicoUri),
+
     aguaAlcantarillado: form.aguaAlcantarillado,
     energia: form.energia,
     gas: form.gas,

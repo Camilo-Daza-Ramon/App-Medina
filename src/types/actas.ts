@@ -19,10 +19,11 @@ export type ActaRecord = {
    * de POST /hogar o POST /pac.
    */
   apiDatos?: Record<string, string>;
-  /** Solo el PDF local; las fotos van embebidas en el PDF. */
+  /** Adjuntos locales: PDF y (hogares) recibo público. */
   attachments: {
     pdfUri?: string;
     pdfFileName?: string;
+    reciboPublicoUri?: string;
   };
 };
 

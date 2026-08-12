@@ -47,6 +47,28 @@ export type HogaresFormData = {
   beneficiarioDocumento: string;
   predioDireccion: string;
   telefono: string;
+  /** Correo del beneficiario (solo BD/API, no va al PDF). */
+  correoElectronico: string;
+  /** Segundo teléfono opcional (solo BD/API, no va al PDF). */
+  telefono2: string;
+
+  /**
+   * Información socioeconómica (solo BD/API, no va al acta PDF).
+   */
+  viviendaPropia: SiNo;
+  /** Multi: HIJOS, CONYUGUE, PADRES, OTRO */
+  viveCon: string[];
+  viveConOtro: string;
+  estadoCivil: string;
+  conformacionGrupoFamiliar: string;
+  hayNinos: SiNo;
+  gradoEscolaridad: string;
+  actividadComercial: string;
+  referenciaPersonalNombre: string;
+  referenciaPersonalTelefono: string;
+  trabaja: SiNo;
+  /** Foto del recibo público (solo API/BD, no va al PDF). */
+  reciboPublicoUri: string;
 
   // Servicios públicos
   aguaAlcantarillado: SiNo;
@@ -169,6 +191,21 @@ export function createEmptyHogaresForm(): HogaresFormData {
     beneficiarioDocumento: '',
     predioDireccion: '',
     telefono: '',
+    correoElectronico: '',
+    telefono2: '',
+
+    viviendaPropia: '',
+    viveCon: [],
+    viveConOtro: '',
+    estadoCivil: '',
+    conformacionGrupoFamiliar: '',
+    hayNinos: '',
+    gradoEscolaridad: '',
+    actividadComercial: '',
+    referenciaPersonalNombre: '',
+    referenciaPersonalTelefono: '',
+    trabaja: '',
+    reciboPublicoUri: '',
 
     aguaAlcantarillado: '',
     energia: '',
@@ -262,6 +299,7 @@ export function createEmptyHogaresForm(): HogaresFormData {
 export const HOGARES_STEPS_FULL = [
   { key: 'ficha', title: 'Ficha técnica' },
   { key: 'generalidades', title: 'Generalidades' },
+  { key: 'socioeconomica', title: 'Info. socioeconómica' },
   { key: 'ubicacion', title: 'Ubicación' },
   { key: 'vivienda', title: 'Vivienda' },
   { key: 'levantamiento', title: 'Levantamiento' },
@@ -278,6 +316,7 @@ export const HOGARES_STEPS_FULL = [
 export const HOGARES_STEPS_SIN_ENERGIA = [
   { key: 'ficha', title: 'Ficha técnica' },
   { key: 'generalidades', title: 'Generalidades' },
+  { key: 'socioeconomica', title: 'Info. socioeconómica' },
   { key: 'observacionesSitio', title: 'Observaciones en sitio' },
   { key: 'firmas', title: 'Firmas y testigos' },
 ] as const;
